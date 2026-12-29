@@ -1,0 +1,13 @@
+services:
+  asterisk:
+    build: .
+    container_name: ivr-asterisk
+    # Share the computer's network directly. Voice (RTP) uses many UDP ports,
+    # and Docker's normal address translation often causes one-way audio.
+    network_mode: host
+    volumes:
+      - ./asterisk/modules.conf:/etc/asterisk/modules.conf:ro
+      - ./asterisk/logger.conf:/etc/asterisk/logger.conf:ro
+      - ./asterisk/rtp.conf:/etc/asterisk/rtp.conf:ro
+      - ./asterisk/pjsip.conf:/etc/asterisk/pjsip.conf:ro
+      - ./asterisk/extensions.conf:/etc/asterisk/extensions.conf:ro
